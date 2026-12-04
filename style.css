@@ -1,0 +1,234 @@
+/* ---------- COLORS: write each color once, reuse with var() ---------- */
+:root {
+  --orange: #d84925;
+  --dark: #20211f;
+  --bg: #f6f4ef;
+  --card: #ecebe4;
+}
+
+/* ---------- BASE: things that apply to the whole page ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0 7%; /* space on left and right */
+  font-family: "Inter", sans-serif; /* set the font ONCE here */
+  background-color: var(--bg);
+  color: var(--dark);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- BUTTONS: shared styles + one small class per color ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.8rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.btn-orange {
+  background-color: var(--orange);
+  color: white;
+}
+
+.btn-dark {
+  background-color: var(--dark);
+  color: white;
+}
+
+.btn-plain {
+  background: none;
+}
+
+.btn-text {
+  padding-left: 0;
+  font-size: 1rem;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+}
+
+.sm-text {
+  font-size: small;
+  font-weight: 200;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  display: flex;
+  flex-wrap: wrap; /* lets items drop to a new line on small screens */
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 2px solid #dee6ea;
+}
+
+.name {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.name-dot {
+  color: var(--orange);
+  font-size: 1.5em;
+  font-weight: 900;
+}
+
+.anchors {
+  display: flex;
+  gap: 20px;
+  font-weight: 500;
+}
+
+.anchors a {
+  color: var(--orange);
+}
+
+/* ---------- HERO ---------- */
+.text-img-sec {
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+}
+
+.text-sec {
+  flex: 1; /* each side takes half the width */
+}
+
+.img-sec {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.img-sec img {
+  height: 400px;
+  max-width: 100%;
+  object-fit: cover; /* crops instead of stretching */
+}
+
+.big-text {
+  margin: 0;
+  font-size: 4rem;
+  font-weight: 800;
+}
+
+.big-text span {
+  display: block; /* puts each line on its own row */
+}
+
+.orange-bt {
+  font-family: "Instrument Serif", serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--orange);
+}
+
+.introduction p {
+  max-width: 500px; /* stops the paragraph running too wide */
+}
+
+.m-button {
+  margin: 20px 0;
+}
+
+/* ---------- SKILLS CARDS ---------- */
+.skills-features {
+  margin-top: 60px;
+}
+
+.cards {
+  display: flex;
+  gap: 20px;
+}
+
+.card {
+  flex: 1;
+  background-color: var(--card);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+/* ---------- JUMBOTRON ---------- */
+.jumbotron {
+  margin-top: 50px;
+  background-color: var(--dark);
+  color: white;
+  border-radius: 8px;
+}
+
+.j-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 30px;
+}
+
+.j-text p {
+  margin: 0 0 0.5rem;
+  font-size: small;
+}
+
+.j-text h2 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.jumbotron .btn-text {
+  align-self: flex-end; /* sits level with the heading, no margin hack */
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  padding: 30px 0 40px;
+  border-top: 1px solid #dee6ea;
+}
+
+.footer h2 {
+  margin: 0 0 5px;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.footer .btn-text {
+  color: var(--orange);
+  font-size: 1.25rem;
+}
+
+.footer-meta {
+  display: flex;
+  gap: 50px;
+}
+
+/* ---------- PHONE SIZE: stack things in one column ---------- */
+@media (max-width: 700px) {
+  .text-img-sec,
+  .cards,
+  .j-container,
+  .footer {
+    flex-direction: column;
+  }
+
+  .img-sec {
+    justify-content: flex-start;
+  }
+
+  .big-text {
+    font-size: 2.5rem;
+  }
+}
